@@ -17,6 +17,7 @@ Celestial is a visually stunning movie and TV show browser. It features trending
 - Animated UI with Framer Motion
 - Fixed, animated navigation bar with custom highlight colors
 - Movie/series details modal
+- My List, saved in your browser with no account needed
 - Built with React functional components and hooks
 
 ---
@@ -45,8 +46,8 @@ Celestial is a visually stunning movie and TV show browser. It features trending
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Nifilat/celestial-movie-app.git
-cd celestial-movie-app
+git clone https://github.com/Nifilat/uptick-movie.git
+cd uptick-movie
 ```
 
 ### 2. Install dependencies

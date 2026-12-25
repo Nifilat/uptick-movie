@@ -8,6 +8,10 @@ import NavigationBar from "./components/NavigationBar/NavigationBar";
 import HeroSection from "./components/HeroSection/HeroSection";
 import SectionRow from "./components/SectionRow/SectionRow";
 import MovieDetails from "./components/MovieDetails/MovieDetails";
+import useMyList from "./hooks/useMyList";
+
+// Only trending and search results say whether an item is a movie or a show
+const withType = (items, media_type) => items.map((item) => ({ ...item, media_type }));
 
 function App() {
   const [trending, setTrending] = useState([]);
@@ -22,6 +26,7 @@ function App() {
   const [selectedYear, setSelectedYear] = useState("");
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [activeNav, setActiveNav] = useState("home");
+  const { myList, isInMyList, toggleMyList } = useMyList();
 
   // Move fetchAnime outside of useEffect
   const fetchAnime = async () => {
@@ -41,7 +46,7 @@ function App() {
           },
         }
       );
-      setAnimeList(response.data.results);
+      setAnimeList(withType(response.data.results, "tv"));
       
     } catch (error) {
       
@@ -115,7 +120,7 @@ function App() {
             },
           }
         );
-        setTrending(response.data.results);
+        setTrending(response.data.results.filter((item) => item.media_type !== "person"));
       } catch (error) {
         console.error("Error fetching trending:", error);
 
@@ -133,7 +138,7 @@ function App() {
             },
           }
         );
-        setMovies(response.data.results);
+        setMovies(withType(response.data.results, "movie"));
       } catch (error) {
         console.error("Error fetching movies:", error);
       }
@@ -150,7 +155,7 @@ function App() {
             },
           }
         );
-        setSeries(response.data.results);
+        setSeries(withType(response.data.results, "tv"));
       } catch (error) {
         console.error("Error fetching series:", error);
       }
@@ -183,7 +188,6 @@ function App() {
           }
         );
         setTvGenres(response.data.genres);
-        console.log('TV Genres:', response.data.genres);
       } catch (error) {
         console.error("Error fetching tv genres:", error);
       }
@@ -273,6 +277,7 @@ function App() {
       if (activeNav === "movies") allContent = movies;
       else if (activeNav === "series") allContent = series;
       else if (activeNav === "anime") allContent = animeList;
+      else if (activeNav === "my-list") allContent = myList;
       else allContent = trending;
     }
 
@@ -328,11 +333,18 @@ function App() {
         genreNames={(genreIds) => genreNames(genreIds, "tv")}
       />
     );
-  } else if (activeNav === "profile") {
-    mainContent = (
-      <div className="coming-soon-container">
-        <h2>Profile Coming Soon</h2>
-        <p>We're working on something exciting! Stay tuned for updates.</p>
+  } else if (activeNav === "my-list") {
+    mainContent = myList.length > 0 ? (
+      <SectionRow
+        title="My List"
+        items={myList}
+        onCardClick={setSelectedMovie}
+        genreNames={genreNames}
+      />
+    ) : (
+      <div className="empty-list">
+        <h2>Your list is empty</h2>
+        <p>Open a movie or show and choose "Add to My List" to save it here.</p>
       </div>
     );
   }
@@ -351,7 +363,7 @@ function App() {
         selectedYear={selectedYear}
         onYearChange={setSelectedYear}
       />
-      {activeNav !== "profile" && featuredItem && (
+      {featuredItem && (
         <HeroSection
           movie={featuredItem}
           onViewMore={() => setSelectedMovie(featuredItem)}
@@ -365,6 +377,8 @@ function App() {
         <MovieDetails
           movie={selectedMovie}
           onClose={() => setSelectedMovie(null)}
+          isInMyList={isInMyList(selectedMovie)}
+          onToggleMyList={() => toggleMyList(selectedMovie)}
           genreNames={(genreIds) => genreNames(genreIds, selectedMovie?.media_type)}
         />
       )}

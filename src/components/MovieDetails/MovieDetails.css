@@ -106,6 +106,14 @@
   background: #0056b3;
 }
 
+.movie-details-add-to-list-button.is-saved {
+  background: #3a3a3a;
+}
+
+.movie-details-add-to-list-button.is-saved:hover {
+  background: #4a4a4a;
+}
+
 @media (max-width: 768px) {
   .movie-details-content {
     flex-direction: column;

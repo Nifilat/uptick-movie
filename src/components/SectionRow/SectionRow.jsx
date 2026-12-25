@@ -22,7 +22,7 @@ const SectionRow = ({ title, items, onCardClick, genreNames }) => {
         {items.map((item) => (
           <div
             className="section-card"
-            key={item.id}
+            key={`${item.media_type}-${item.id}`}
             onClick={() => onCardClick(item)}
           >
             <img

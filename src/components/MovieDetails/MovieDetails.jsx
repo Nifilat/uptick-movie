@@ -1,7 +1,7 @@
 import React from 'react';
 import './MovieDetails.css';
 
-const MovieDetails = ({ movie, onClose, genreNames }) => {
+const MovieDetails = ({ movie, onClose, genreNames, isInMyList, onToggleMyList }) => {
   if (!movie) return null;
 
   return (
@@ -39,8 +39,11 @@ const MovieDetails = ({ movie, onClose, genreNames }) => {
               <p>{movie.overview}</p>
             </div>
 
-            <button className="movie-details-add-to-list-button">
-              Add to My List
+            <button
+              className={`movie-details-add-to-list-button ${isInMyList ? 'is-saved' : ''}`}
+              onClick={onToggleMyList}
+            >
+              {isInMyList ? 'Remove from My List' : 'Add to My List'}
             </button>
           </div>
         </div>

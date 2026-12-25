@@ -12,8 +12,10 @@ const getActiveColor = (tab) => {
       return "#B42A89"; // Series color
     case "anime":
       return "#CF6A46"; // Anime color
+    case "my-list":
+      return "#007bff"; // Matches the Add to My List button
     default:
-      return "transparent"; // Default (e.g., Profile) or inactive
+      return "transparent"; // Inactive
   }
 };
 
@@ -36,11 +38,11 @@ const NavigationBar = ({
   };
 
   const links = [
-    { name: "Profile", key: "profile" },
     { name: "Home", key: "home" },
     { name: "Movies", key: "movies" },
     { name: "Series", key: "series" },
     { name: "Anime", key: "anime" },
+    { name: "My List", key: "my-list" },
   ];
 
   return (
