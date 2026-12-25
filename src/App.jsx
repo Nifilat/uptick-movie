@@ -1,6 +1,6 @@
 // src/App.jsx
 import axios from "axios";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import "./App.css";
@@ -8,6 +8,7 @@ import NavigationBar from "./components/NavigationBar/NavigationBar";
 import HeroSection from "./components/HeroSection/HeroSection";
 import SectionRow from "./components/SectionRow/SectionRow";
 import MovieDetails from "./components/MovieDetails/MovieDetails";
+import Toast from "./components/Toast/Toast";
 import useMyList from "./hooks/useMyList";
 
 // Only trending and search results say whether an item is a movie or a show
@@ -27,6 +28,14 @@ function App() {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [activeNav, setActiveNav] = useState("home");
   const { myList, isInMyList, toggleMyList } = useMyList();
+  const [toast, setToast] = useState(null);
+  const dismissToast = useCallback(() => setToast(null), []);
+
+  const handleToggleMyList = (item) => {
+    const change = isInMyList(item) ? "removed from" : "added to";
+    toggleMyList(item);
+    setToast({ id: Date.now(), message: `${item.title || item.name} ${change} My List` });
+  };
 
   // Move fetchAnime outside of useEffect
   const fetchAnime = async () => {
@@ -378,10 +387,11 @@ function App() {
           movie={selectedMovie}
           onClose={() => setSelectedMovie(null)}
           isInMyList={isInMyList(selectedMovie)}
-          onToggleMyList={() => toggleMyList(selectedMovie)}
+          onToggleMyList={() => handleToggleMyList(selectedMovie)}
           genreNames={(genreIds) => genreNames(genreIds, selectedMovie?.media_type)}
         />
       )}
+      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   );
 }
