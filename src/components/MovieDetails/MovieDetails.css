@@ -57,6 +57,7 @@
 
 .movie-details-info h2 {
   margin: 0 0 15px 0;
+  padding-right: 20px; /* keeps long titles clear of the close button */
   font-size: 2rem;
 }
 
